@@ -104,6 +104,14 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
 @media (max-width:360px){.sabores{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STHE705NBJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-STHE705NBJ');
+</script>
 </head>
 <body>
 
@@ -112,7 +120,7 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
     <img class="hero-logo" src="assets/logo-vertical.svg" alt="golopaletas" width="260" height="260">
     <h1 class="marca">Paletas heladas</h1>
     <p class="bajada">Por unidad o en pack, con delivery en Villalonga.</p>
-    <a class="btn wa" data-msg="¡Hola! Quiero pedir paletas de golopaletas." href="#">
+    <a data-boton="hero" class="btn wa" data-msg="¡Hola! Quiero pedir paletas de golopaletas." href="#">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
       Pedí por WhatsApp
     </a>
@@ -140,16 +148,16 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
         <p class="kicker">Precios</p>
         <h2 class="marca">Por unidad o en pack</h2>
         <div class="carta">
-          <a class="fila wa" href="#" data-msg="¡Hola! Quiero pedir paletas por unidad.">
+          <a data-boton="unidad" class="fila wa" href="#" data-msg="¡Hola! Quiero pedir paletas por unidad.">
             <span class="nom">Unidad</span><span class="pre">$&nbsp;4.500</span>
           </a>
-          <a class="fila wa" href="#" data-msg="¡Hola! Quiero un pack x4.">
+          <a data-boton="pack_x4" class="fila wa" href="#" data-msg="¡Hola! Quiero un pack x4.">
             <span class="nom">Pack x4<span class="det">Surtido: descubrí los sabores</span></span><span class="pre">$&nbsp;15.000</span>
           </a>
-          <a class="fila wa" href="#" data-msg="¡Hola! Quiero un pack x8.">
+          <a data-boton="pack_x8" class="fila wa" href="#" data-msg="¡Hola! Quiero un pack x8.">
             <span class="nom">Pack x8 <span class="tag">8 x 6</span><span class="det">Llevás 8, pagás 6</span></span><span class="pre">$&nbsp;27.000</span>
           </a>
-          <a class="fila wa" href="#" data-msg="¡Hola! Quiero consultar por el pack de eventos x40.">
+          <a data-boton="eventos_x40" class="fila wa" href="#" data-msg="¡Hola! Quiero consultar por el pack de eventos x40.">
             <span class="nom">Eventos x40<span class="det">Para cumpleaños y reuniones</span></span><span class="pre">$&nbsp;128.000<small>$&nbsp;3.200 c/u</small></span>
           </a>
           <div class="fila">
@@ -171,7 +179,7 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
           <li>Te confirmamos el total con el envío.</li>
           <li>Las recibís frías, con delivery en Villalonga.</li>
         </ol>
-        <a class="btn wa" data-msg="¡Hola! Quiero pedir paletas de golopaletas." href="#" style="margin-top:24px">
+        <a data-boton="como_pedir" class="btn wa" data-msg="¡Hola! Quiero pedir paletas de golopaletas." href="#" style="margin-top:24px">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
           Pedí por WhatsApp
         </a>
@@ -180,7 +188,7 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
         <div class="eventos">
           <h3 class="marca">¿Tenés un cumple o un evento?</h3>
           <p>Pack de 40 paletas a $&nbsp;3.200 cada una. Avisanos con tiempo y lo armamos con los sabores que elijas.</p>
-          <a class="wa" href="#" data-msg="¡Hola! Quiero consultar por paletas para un evento.">Consultar por eventos →</a>
+          <a data-boton="eventos_recuadro" class="wa" href="#" data-msg="¡Hola! Quiero consultar por paletas para un evento.">Consultar por eventos →</a>
         </div>
       </div>
     </div>
@@ -192,13 +200,13 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
     <img class="sello" src="assets/sello.svg" alt="Paletas heladas · Hecho en Villalonga">
     <p>golopaletas · Villalonga, Buenos Aires</p>
     <div class="links">
-      <a class="wa" href="#" data-msg="¡Hola!">WhatsApp</a>
+      <a data-boton="pie" class="wa" href="#" data-msg="¡Hola!">WhatsApp</a>
       <a href="https://www.instagram.com/golopaletas/" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
 </footer>
 
-<a class="flota wa" href="#" data-msg="¡Hola! Quiero pedir paletas de golopaletas." aria-label="Pedí por WhatsApp">
+<a data-boton="flotante" class="flota wa" href="#" data-msg="¡Hola! Quiero pedir paletas de golopaletas." aria-label="Pedí por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2E1A2F" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
 </a>
 
@@ -235,6 +243,11 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
       : "https://ig.me/m/" + INSTAGRAM;
     a.target = "_blank";
     a.rel = "noopener";
+  });
+  document.querySelectorAll("a[data-boton]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (window.gtag) gtag("event", "click_pedido", { boton: a.getAttribute("data-boton"), canal: WHATSAPP ? "whatsapp" : "instagram" });
+    });
   });
 </script>
 </body>
