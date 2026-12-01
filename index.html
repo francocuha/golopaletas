@@ -21,62 +21,68 @@
   --ciruela:#2E1A2F;--crema:#FFF5E8;--sandia:#E8475B;
   --sandia-txt-claro:#B82A3E;--sandia-txt-oscuro:#FF7A88;
   --naranja:#F28A2E;--kiwi:#8DC63F;--limon:#F5D547;
-  --linea:rgba(46,26,47,.14);
+  --linea:rgba(46,26,47,.1);
+  --texto-2:#5C4A5D;--texto-3:#6E5F6F;--tarjeta:#FFFCF7;
+  --curva:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"DM Sans",system-ui,sans-serif;background:var(--crema);color:var(--ciruela);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit}
+a:focus-visible{outline:2px solid var(--sandia-txt-claro);outline-offset:3px;border-radius:4px}
 .marca{font-family:"Golopaletas","DM Sans",sans-serif;font-weight:400;letter-spacing:0}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 32px}
 
 /* Hero */
-.hero{background:var(--ciruela);color:var(--crema);padding:64px 0}
+.hero{background:var(--ciruela);color:var(--crema);padding:96px 0}
 .hero .wrap{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center}
 .hero-logo{width:240px;height:auto;display:block}
-.hero h1{font-size:clamp(36px,6vw,52px);line-height:1.05}
-.hero .bajada{font-size:18px;opacity:.85;margin-top:8px}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--sandia);color:var(--ciruela);font-weight:600;font-size:19px;text-decoration:none;padding:16px 28px;border-radius:12px;margin-top:32px;transition:background .15s ease-out}
-.btn:hover{background:#F25A6D}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.04}
+.hero .bajada{font-size:18px;line-height:28px;opacity:.85;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;background:var(--ciruela);color:var(--crema);font-weight:500;font-size:16px;text-decoration:none;padding:0 20px;border-radius:10px;margin-top:32px;transition:background-color 160ms var(--curva),transform 160ms var(--curva)}
+.btn:hover{background:#43284A}
+.hero .btn{background:var(--crema);color:var(--ciruela)}
+.hero .btn:hover{background:#FFFFFF}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
-.btn svg{width:22px;height:22px;flex:none}
-.hecho{display:block;margin-top:24px;font-size:14px;color:var(--sandia-txt-oscuro);font-weight:500}
+.btn svg{width:18px;height:18px;flex:none}
+.hecho{display:block;margin-top:16px;font-size:14px;color:var(--sandia-txt-oscuro)}
 
 /* Secciones */
-section{padding:56px 0}
-.kicker{font-size:14px;color:var(--sandia-txt-claro);font-weight:600}
+section{padding:96px 0}
+.kicker{font-size:14px;color:var(--sandia-txt-claro);font-weight:500}
 h2{font-size:clamp(32px,5vw,40px);line-height:1.1;margin-top:4px}
-.nota{color:rgba(46,26,47,.75);font-size:15px;margin-top:8px}
+.nota{color:var(--texto-2);font-size:14px;margin-top:12px}
 
-.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"sab pre" "ped pre" "ped eve";column-gap:64px;row-gap:56px;align-items:start}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"sab pre" "ped pre" "ped eve";column-gap:64px;row-gap:64px;align-items:start}
 .a-sab{grid-area:sab}.a-pre{grid-area:pre}.a-ped{grid-area:ped}.a-eve{grid-area:eve}
 
 /* Sabores */
 .sabores{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px;list-style:none}
-.sabor{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:16px 8px 12px;text-align:center}
+.sabor{background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;padding:16px 8px 12px;text-align:center}
 .sabor img{width:56px;height:56px;display:block;margin:0 auto 8px}
-.sabor span{font-weight:600;font-size:15px}
+.sabor span{font-weight:500;font-size:14px}
 .sabor i{display:block;height:4px;width:28px;border-radius:2px;margin:8px auto 0}
 
 /* Precios */
-.carta{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:8px 24px;margin-top:24px}
+.carta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:8px 24px;margin-top:24px}
 .fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--linea);text-decoration:none}
 .fila:last-child{border-bottom:0}
+a.fila .nom{transition:color 160ms var(--curva)}
 a.fila:hover .nom{color:var(--sandia-txt-claro)}
-.nom{font-weight:600;font-size:17px}
-.det{display:block;font-size:13px;color:rgba(46,26,47,.7);font-weight:400;margin-top:2px}
-.pre{font-weight:600;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pre small{display:block;text-align:right;font-weight:400;font-size:12px;color:rgba(46,26,47,.7)}
+.nom{font-weight:500;font-size:16px}
+.det{display:block;font-size:13px;color:var(--texto-3);font-weight:400;margin-top:2px}
+.pre{font-weight:500;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pre small{display:block;text-align:right;font-weight:400;font-size:13px;color:var(--texto-3)}
 
 /* Cómo pedir */
 .pasos{list-style:none;margin-top:24px;display:grid;gap:16px;counter-reset:p}
 .pasos li{display:flex;gap:16px;align-items:flex-start;font-size:16px}
-.pasos li::before{counter-increment:p;content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ciruela);color:var(--crema);font-weight:600;font-size:14px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
-.eventos{background:var(--ciruela);color:var(--crema);border-radius:20px;padding:24px}
+.pasos li::before{counter-increment:p;content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ciruela);color:var(--crema);font-weight:500;font-size:14px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.eventos{background:var(--ciruela);color:var(--crema);border-radius:16px;padding:24px}
 .eventos h3{font-size:28px;line-height:1.1}
-.eventos p{opacity:.85;font-size:15px;margin-top:8px}
-.eventos a{display:inline-block;margin-top:12px;color:var(--sandia-txt-oscuro);font-weight:600;text-decoration:none}
+.eventos p{opacity:.85;font-size:16px;margin-top:8px}
+.eventos a{display:inline-block;margin-top:12px;color:var(--sandia-txt-oscuro);font-weight:500;text-decoration:none}
 .eventos a:hover{text-decoration:underline}
 
 /* Footer */
@@ -84,26 +90,27 @@ footer{background:var(--ciruela);color:var(--crema);padding:40px 0;text-align:ce
 footer img.sello{width:96px;height:96px;display:block;margin:0 auto 16px}
 footer p{font-size:14px;opacity:.8}
 footer .links{margin-top:8px;display:flex;justify-content:center;gap:16px;font-size:14px}
-footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:600}
+footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:500}
 
 /* Botón flotante en celu */
-.flota{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--sandia);display:none;place-items:center;box-shadow:0 4px 16px rgba(46,26,47,.25);z-index:10}
+.flota{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--sandia);display:none;place-items:center;box-shadow:0 8px 24px rgba(46,26,47,.18);z-index:10}
 .flota svg{width:28px;height:28px}
 
 @media (max-width:820px){
-  .hero{padding:48px 0 56px;text-align:center}
+  .wrap{padding:0 20px}
+  .hero{padding:56px 0 64px;text-align:center}
   .hero .wrap{grid-template-columns:1fr;gap:32px}
   .hero-logo{width:min(220px,60vw);margin:0 auto}
-  .grid{grid-template-columns:1fr;grid-template-areas:"sab" "pre" "ped" "eve";row-gap:48px}
+  .grid{grid-template-columns:1fr;grid-template-areas:"sab" "pre" "ped" "eve";row-gap:56px}
   .sabores{gap:8px}
   .sabor{padding:12px 4px 10px;border-radius:12px}
   .sabor img{width:40px;height:40px}
   .sabor span{font-size:13px}
-  section{padding:44px 0}
+  section{padding:64px 0}
   .flota{display:grid}
 }
 @media (max-width:360px){.sabores{grid-template-columns:repeat(3,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:active{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.fila .nom{transition:none}.btn:active{transform:none}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-STHE705NBJ"></script>
@@ -121,7 +128,7 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
     <img class="hero-logo" src="assets/logo-vertical.svg" alt="golopaletas" width="240" height="240">
     <div>
     <h1 class="marca">Paletas heladas</h1>
-    <p class="bajada">Con delivery en Villalonga.</p>
+    <p class="bajada">Con delivery en Villalonga</p>
     <a data-boton="hero" class="btn wa" data-msg="¡Hola! Quiero pedir paletas de golopaletas." href="#">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
       Pedí por WhatsApp
@@ -167,16 +174,16 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
             <span class="nom">Delivery</span><span class="pre">$&nbsp;1.000</span>
           </div>
         </div>
-        <p class="nota">Armá tu pack con los sabores que quieras, o pedilo surtido.</p>
+        <p class="nota">Armá tu pack con los sabores que quieras, o pedilo surtido</p>
       </div>
 
       <div class="a-ped" id="pedir">
         <p class="kicker">Cómo pedir</p>
         <h2 class="marca">Escribinos por WhatsApp</h2>
         <ol class="pasos">
-          <li>Contanos cuántas querés y de qué sabores.</li>
-          <li>Te confirmamos el total con el envío.</li>
-          <li>Las recibís frías, con delivery en Villalonga.</li>
+          <li>Contanos cuántas querés y de qué sabores</li>
+          <li>Te confirmamos el total con el envío</li>
+          <li>Las recibís frías, con delivery en Villalonga</li>
         </ol>
         <a data-boton="como_pedir" class="btn wa" data-msg="¡Hola! Quiero pedir paletas de golopaletas." href="#">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
