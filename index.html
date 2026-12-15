@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>golopaletas · Paletas heladas en Villalonga</title>
-<meta name="description" content="Paletas heladas hechas en Villalonga. Pedilas por WhatsApp: por unidad o en packs x4, x8 y para eventos.">
+<meta name="description" content="Paletas heladas hechas en Villalonga. Por unidad o en packs x4, x8 y para eventos.">
 <meta name="theme-color" content="#2E1A2F">
 <meta property="og:title" content="golopaletas">
-<meta property="og:description" content="Paletas heladas hechas en Villalonga. Pedilas por WhatsApp.">
+<meta property="og:description" content="Paletas heladas hechas en Villalonga.">
 <meta property="og:image" content="assets/compartir.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -52,7 +52,6 @@ a:focus-visible{outline:2px solid var(--sandia-txt-claro);outline-offset:3px;bor
 section{padding:96px 0}
 .kicker{font-size:14px;color:var(--sandia-txt-claro);font-weight:500}
 h2{font-size:clamp(32px,5vw,40px);line-height:1.1;margin-top:4px}
-.nota{color:var(--texto-2);font-size:14px;margin-top:12px}
 
 .grid{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"sab pre" "ped pre" "ped eve";column-gap:64px;row-gap:64px;align-items:start}
 .a-sab{grid-area:sab}.a-pre{grid-area:pre}.a-ped{grid-area:ped}.a-eve{grid-area:eve}
@@ -142,7 +141,7 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
   <section id="carta">
     <div class="wrap grid">
       <div class="a-sab">
-        <p class="kicker">La carta · mini 80 cc</p>
+        <p class="kicker">La carta · mini 80 cc</p><!-- deslop-ok: dato de tamaño -->
         <h2 class="marca">Sabores</h2>
         <ul class="sabores">
           <li class="sabor"><img src="assets/frutas/fruta-sandia.svg" alt=""><span>Sandía</span><i style="background:var(--sandia)"></i></li>
@@ -151,7 +150,6 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
           <li class="sabor"><img src="assets/frutas/fruta-naranja.svg" alt=""><span>Naranja</span><i style="background:var(--naranja)"></i></li>
           <li class="sabor"><img src="assets/frutas/fruta-limon.svg" alt=""><span>Limón</span><i style="background:var(--limon)"></i></li>
         </ul>
-        <p class="nota">Los sabores del día pueden variar. Preguntanos qué hay hoy.</p>
       </div>
 
       <div class="a-pre">
@@ -174,15 +172,14 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
             <span class="nom">Delivery</span><span class="pre">$&nbsp;1.000</span>
           </div>
         </div>
-        <p class="nota">Armá tu pack con los sabores que quieras, o pedilo surtido</p>
       </div>
 
       <div class="a-ped" id="pedir">
         <p class="kicker">Cómo pedir</p>
         <h2 class="marca">Escribinos por WhatsApp</h2>
         <ol class="pasos">
-          <li>Contanos cuántas querés y de qué sabores</li>
-          <li>Te confirmamos el total con el envío</li>
+          <li>Preguntanos qué sabores hay hoy</li>
+          <li>Elegí cuántas y te confirmamos el total</li>
           <li>Las recibís frías, con delivery en Villalonga</li>
         </ol>
         <a data-boton="como_pedir" class="btn wa" data-msg="¡Hola! Quiero pedir paletas de golopaletas." href="#">
@@ -193,7 +190,7 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
       <div class="a-eve">
         <div class="eventos">
           <h3 class="marca">¿Tenés un cumple o un evento?</h3>
-          <p>Pack de 40 paletas a $&nbsp;3.200 cada una. Avisanos con tiempo y lo armamos con los sabores que elijas.</p>
+          <p>40 paletas con los sabores que elijas. Avisanos con tiempo.</p><!-- deslop-ok: copy de venta -->
           <a data-boton="eventos_recuadro" class="wa" href="#" data-msg="¡Hola! Quiero consultar por paletas para un evento.">Consultar por eventos →</a>
         </div>
       </div>
