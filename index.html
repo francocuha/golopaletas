@@ -84,6 +84,18 @@ a.fila:hover .nom{color:var(--sandia-txt-claro)}
 .eventos a{display:inline-block;margin-top:12px;color:var(--sandia-txt-oscuro);font-weight:500;text-decoration:none}
 .eventos a:hover{text-decoration:underline}
 
+/* Preguntas frecuentes */
+#preguntas{padding-top:0}
+.preguntas{margin-top:24px;border-top:1px solid var(--linea);max-width:720px}
+.preguntas details{border-bottom:1px solid var(--linea)}
+.preguntas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:500;font-size:17px}
+.preguntas summary::-webkit-details-marker{display:none}
+.preguntas summary::after{content:"+";flex:none;font-size:24px;line-height:1;font-weight:400;color:var(--sandia-txt-claro);transition:transform 160ms var(--curva)}
+.preguntas details[open] summary::after{transform:rotate(45deg)}
+.preguntas summary:hover{color:var(--sandia-txt-claro)}
+.preguntas summary:focus-visible{outline:2px solid var(--sandia-txt-claro);outline-offset:3px;border-radius:4px}
+.preguntas details p{padding:0 40px 20px 0;color:var(--texto-2);font-size:16px;max-width:60ch}
+
 /* Footer */
 footer{background:var(--ciruela);color:var(--crema);padding:40px 0;text-align:center}
 footer img.sello{width:96px;height:96px;display:block;margin:0 auto 16px}
@@ -109,7 +121,7 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
   .flota{display:grid}
 }
 @media (max-width:360px){.sabores{grid-template-columns:repeat(3,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.fila .nom{transition:none}.btn:active{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.fila .nom,.preguntas summary::after{transition:none}.btn:active{transform:none}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-STHE705NBJ"></script>
@@ -118,6 +130,54 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-STHE705NBJ');
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Puedo elegir los sabores del pack?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí. Armalo con los sabores que quieras, o pedilo surtido."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Hacen delivery?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí, en Villalonga. Sale $ 1.000 por pedido, sin importar cuántas pidas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo pido para un cumple o un evento?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Escribinos con la fecha, el horario y la dirección. El pack de 40 sale $ 3.200 cada una y lo armamos con los sabores que elijas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo las conservo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "En el freezer apenas llegan. Si alguna se derrite, mejor no volver a congelarla."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Me llegó algo mal, ¿qué hago?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Escribinos por mensaje y lo resolvemos."
+   }
+  }
+ ]
+}
 </script>
 </head>
 <body>
@@ -196,6 +256,34 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
       </div>
     </div>
   </section>
+  <section id="preguntas">
+    <div class="wrap">
+      <p class="kicker">Dudas</p>
+      <h2 class="marca">Preguntas frecuentes</h2>
+      <div class="preguntas">
+        <details>
+          <summary>¿Puedo elegir los sabores del pack?</summary>
+          <p>Sí. Armalo con los sabores que quieras, o pedilo surtido.</p><!-- deslop-ok: respuesta de FAQ, oculta hasta abrir -->
+        </details>
+        <details>
+          <summary>¿Hacen delivery?</summary>
+          <p>Sí, en Villalonga. Sale $&nbsp;1.000 por pedido, sin importar cuántas pidas.</p><!-- deslop-ok: respuesta de FAQ, oculta hasta abrir -->
+        </details>
+        <details>
+          <summary>¿Cómo pido para un cumple o un evento?</summary>
+          <p>Escribinos con la fecha, el horario y la dirección. El pack de 40 sale $&nbsp;3.200 cada una y lo armamos con los sabores que elijas.</p><!-- deslop-ok: respuesta de FAQ, oculta hasta abrir -->
+        </details>
+        <details>
+          <summary>¿Cómo las conservo?</summary>
+          <p>En el freezer apenas llegan. Si alguna se derrite, mejor no volver a congelarla.</p><!-- deslop-ok: respuesta de FAQ, oculta hasta abrir -->
+        </details>
+        <details>
+          <summary>Me llegó algo mal, ¿qué hago?</summary>
+          <p>Escribinos por mensaje y lo resolvemos.</p><!-- deslop-ok: respuesta de FAQ, oculta hasta abrir -->
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -250,6 +338,11 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
   document.querySelectorAll("a[data-boton]").forEach(function (a) {
     a.addEventListener("click", function () {
       if (window.gtag) gtag("event", "click_pedido", { boton: a.getAttribute("data-boton"), canal: WHATSAPP ? "whatsapp" : "instagram" });
+    });
+  });
+  document.querySelectorAll(".preguntas details").forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (d.open && window.gtag) gtag("event", "faq_abrir", { pregunta: d.querySelector("summary").textContent.trim() });
     });
   });
 </script>
