@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2E1A2F">
 <meta property="og:title" content="golopaletas">
 <meta property="og:description" content="Paletas heladas hechas en Villalonga.">
-<meta property="og:image" content="assets/compartir.png">
+<meta property="og:image" content="https://golopaletas.com.ar/assets/compartir.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -17,111 +17,135 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"Golopaletas";src:url("assets/Golopaletas-Regular.woff2") format("woff2");font-display:swap}
+/* Medidas y colores del sistema de diseño de golopaletas. Reglas de uso en DESIGN.md. */
 :root{
-  --ciruela:#2E1A2F;--crema:#FFF5E8;--sandia:#E8475B;
-  --sandia-txt-claro:#B82A3E;--sandia-txt-oscuro:#FF7A88;
+  /* color */
+  --ciruela:#2E1A2F;--ciruela-hover:#3C2440;--crema:#FFF5E8;--tarjeta:#FFFFFF;--linea:#EEDFCE;
+  --texto-2:#6B5468;--texto-2-noche:#CDB9CC;
+  --sandia:#E8475B;--sandia-ink:#B82A3E;--sandia-ink-noche:#FF7A88;
   --naranja:#F28A2E;--kiwi:#8DC63F;--limon:#F5D547;
-  --linea:rgba(46,26,47,.1);
-  --texto-2:#5C4A5D;--texto-3:#6E5F6F;--tarjeta:#FFFCF7;
+  /* espacio */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-6:24px;--s-8:32px;--s-10:40px;--s-16:64px;--s-24:96px;
+  /* letra */
+  --f-chico:13px;--f-cuerpo:16px;--f-destacado:20px;--f-sub:24px;--f-titulo:32px;--f-titulo-xl:40px;--f-portada:56px;
+  /* esquinas */
+  --r-sm:2px;--r-md:4px;--r-full:999px;
+  /* tamaños */
+  --h-control:48px;--icono:20px;--numero:24px;--fruta:40px;--fruta-xl:56px;--logo:220px;--logo-xl:264px;--sello:96px;
+  --barra:80px;--ancho:1040px;--lectura:60ch;
   --curva:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"DM Sans",system-ui,sans-serif;background:var(--crema);color:var(--ciruela);line-height:1.5;-webkit-font-smoothing:antialiased}
+body{font:400 var(--f-cuerpo)/1.5 "DM Sans",system-ui,sans-serif;background:var(--crema);color:var(--ciruela);-webkit-font-smoothing:antialiased}
+p,li{text-wrap:pretty}
 a{color:inherit}
-a:focus-visible{outline:2px solid var(--sandia-txt-claro);outline-offset:3px;border-radius:4px}
-.marca{font-family:"Golopaletas","DM Sans",sans-serif;font-weight:400;letter-spacing:0}
-.wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--sandia-ink);outline-offset:2px;border-radius:var(--r-sm)}
+.hero a:focus-visible,.eventos a:focus-visible,footer a:focus-visible{outline-color:var(--sandia-ink-noche)}
+.marca{font-family:"Golopaletas","DM Sans",sans-serif;font-weight:400}
+.wrap{max-width:var(--ancho);margin:0 auto;padding:0 var(--s-4)}
 
-/* Hero */
-.hero{background:var(--ciruela);color:var(--crema);padding:96px 0}
-.hero .wrap{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center}
-.hero-logo{width:240px;height:auto;display:block}
-.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.04}
-.hero .bajada{font-size:18px;line-height:28px;opacity:.85;margin-top:12px}
-.btn{display:inline-flex;align-items:center;gap:10px;height:48px;background:var(--ciruela);color:var(--crema);font-weight:500;font-size:16px;text-decoration:none;padding:0 20px;border-radius:10px;margin-top:32px;transition:background-color 160ms var(--curva),transform 160ms var(--curva)}
-.btn:hover{background:#43284A}
-.hero .btn{background:var(--crema);color:var(--ciruela)}
-.hero .btn:hover{background:#FFFFFF}
+/* Títulos de sección */
+section{padding:var(--s-16) 0}
+.kicker{font-size:var(--f-chico);color:var(--sandia-ink);font-weight:500}
+h2{font-size:var(--f-titulo);line-height:1.15;margin-top:var(--s-1)}
+
+/* Botón */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);height:var(--h-control);padding:0 var(--s-6);border-radius:var(--r-md);background:var(--ciruela);color:var(--crema);font-weight:500;text-decoration:none;transition:background-color 160ms var(--curva),transform 160ms var(--curva)}
+.btn:hover{background:var(--ciruela-hover)}
 .btn:active{transform:scale(.98)}
-.btn:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
-.btn svg{width:18px;height:18px;flex:none}
-.hecho{display:block;margin-top:16px;font-size:14px;color:var(--sandia-txt-oscuro)}
+.btn svg{width:var(--icono);height:var(--icono);flex:none}
 
-/* Secciones */
-section{padding:96px 0}
-.kicker{font-size:14px;color:var(--sandia-txt-claro);font-weight:500}
-h2{font-size:clamp(32px,5vw,40px);line-height:1.1;margin-top:4px}
+/* Portada */
+.hero{background:var(--ciruela);color:var(--crema);padding:var(--s-10) 0 var(--s-16);text-align:center}
+.hero .wrap{display:grid;gap:var(--s-8);align-items:center}
+.hero-logo{width:var(--logo);height:auto;display:block;margin:0 auto}
+.hero h1{font-size:var(--f-titulo-xl);line-height:1.05}
+.hero .bajada{font-size:var(--f-destacado);color:var(--texto-2-noche);margin-top:var(--s-2)}
+.hero .btn{background:var(--crema);color:var(--ciruela);margin-top:var(--s-6)}
+.hero .btn:hover{background:var(--tarjeta)}
+.hecho{display:block;margin-top:var(--s-4);font-size:var(--f-chico);color:var(--sandia-ink-noche)}
 
-.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"sab pre" "ped pre" "ped eve";column-gap:64px;row-gap:64px;align-items:start}
-.a-sab{grid-area:sab}.a-pre{grid-area:pre}.a-ped{grid-area:ped}.a-eve{grid-area:eve}
+/* Carta: dos columnas en compu, una en celular */
+.grid{display:grid;gap:var(--s-16);align-items:start}
 
 /* Sabores */
-.sabores{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px;list-style:none}
-.sabor{background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;padding:16px 8px 12px;text-align:center}
-.sabor img{width:56px;height:56px;display:block;margin:0 auto 8px}
-.sabor span{font-weight:500;font-size:14px}
-.sabor i{display:block;height:4px;width:28px;border-radius:2px;margin:8px auto 0}
+.sabores{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-2);margin-top:var(--s-6);list-style:none}
+.sabor{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--r-md);padding:var(--s-3) 0;text-align:center}
+.sabor img{width:var(--fruta);height:var(--fruta);display:block;margin:0 auto var(--s-2)}
+.sabor span{display:block;font-weight:500;font-size:var(--f-chico)}
+.sabor i{display:block;height:var(--s-1);width:var(--s-6);border-radius:var(--r-sm);margin:var(--s-2) auto 0}
 
 /* Precios */
-.carta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:8px 24px;margin-top:24px}
-.fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--linea);text-decoration:none}
+.carta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--r-md);padding:0 var(--s-4);margin-top:var(--s-6)}
+.fila{display:grid;grid-template-columns:1fr auto var(--icono);column-gap:var(--s-2);align-items:baseline;padding:var(--s-4) 0;border-bottom:1px solid var(--linea);text-decoration:none}
 .fila:last-child{border-bottom:0}
-a.fila .nom{transition:color 160ms var(--curva)}
-a.fila:hover .nom{color:var(--sandia-txt-claro)}
-.nom{font-weight:500;font-size:16px}
-.det{display:block;font-size:13px;color:var(--texto-3);font-weight:400;margin-top:2px}
-.pre{font-weight:500;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pre small{display:block;text-align:right;font-weight:400;font-size:13px;color:var(--texto-3)}
+.nom{font-weight:500;transition:color 160ms var(--curva)}
+.pre{font-weight:600;font-size:var(--f-destacado);line-height:1.2;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.det{font-size:var(--f-chico);color:var(--texto-2);grid-row:2}
+.det + .det{text-align:right;white-space:nowrap}
+.fila svg{width:var(--icono);height:var(--icono);color:var(--sandia-ink);grid-column:3;grid-row:1;align-self:center;transition:transform 160ms var(--curva)}
+a.fila:hover .nom{color:var(--sandia-ink)}
+a.fila:hover svg{transform:translateX(2px)}
 
 /* Cómo pedir */
-.pasos{list-style:none;margin-top:24px;display:grid;gap:16px;counter-reset:p}
-.pasos li{display:flex;gap:16px;align-items:flex-start;font-size:16px}
-.pasos li::before{counter-increment:p;content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ciruela);color:var(--crema);font-weight:500;font-size:14px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
-.eventos{background:var(--ciruela);color:var(--crema);border-radius:16px;padding:24px}
-.eventos h3{font-size:28px;line-height:1.1}
-.eventos p{opacity:.85;font-size:16px;margin-top:8px}
-.eventos a{display:inline-block;margin-top:12px;color:var(--sandia-txt-oscuro);font-weight:500;text-decoration:none}
+.pasos{list-style:none;margin-top:var(--s-6);display:grid;gap:var(--s-4);counter-reset:p}
+.pasos li{display:flex;gap:var(--s-3);align-items:flex-start}
+.pasos li::before{counter-increment:p;content:counter(p);flex:none;width:var(--numero);height:var(--numero);border-radius:var(--r-full);background:var(--ciruela);color:var(--crema);font-weight:500;font-size:var(--f-chico);display:grid;place-items:center}
+.a-ped .btn{margin-top:var(--s-6)}
+.eventos{background:var(--ciruela);color:var(--crema);border-radius:var(--r-md);padding:var(--s-6)}
+.eventos h3{font-size:var(--f-sub);line-height:1.15}
+.eventos p{color:var(--texto-2-noche);margin-top:var(--s-2)}
+.eventos a{display:inline-flex;align-items:center;gap:var(--s-1);min-height:var(--h-control);margin-bottom:calc(var(--s-3) * -1);color:var(--sandia-ink-noche);font-weight:500;text-decoration:none}
+.eventos a svg{width:var(--icono);height:var(--icono);flex:none}
 .eventos a:hover{text-decoration:underline}
 
 /* Preguntas frecuentes */
 #preguntas{padding-top:0}
-.preguntas{margin-top:24px;border-top:1px solid var(--linea);max-width:720px}
+.duo{display:grid;gap:var(--s-6);align-items:start}
+.preguntas{border-top:1px solid var(--linea)}
 .preguntas details{border-bottom:1px solid var(--linea)}
-.preguntas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:500;font-size:17px}
+.preguntas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);padding:var(--s-4) 0;font-weight:500}
 .preguntas summary::-webkit-details-marker{display:none}
-.preguntas summary::after{content:"+";flex:none;font-size:24px;line-height:1;font-weight:400;color:var(--sandia-txt-claro);transition:transform 160ms var(--curva)}
-.preguntas details[open] summary::after{transform:rotate(45deg)}
-.preguntas summary:hover{color:var(--sandia-txt-claro)}
-.preguntas summary:focus-visible{outline:2px solid var(--sandia-txt-claro);outline-offset:3px;border-radius:4px}
-.preguntas details p{padding:0 40px 20px 0;color:var(--texto-2);font-size:16px;max-width:60ch}
+.preguntas summary svg{width:var(--icono);height:var(--icono);flex:none;color:var(--sandia-ink)}
+.preguntas summary path{transform-origin:center;transition:transform 160ms var(--curva)}
+.preguntas details[open] summary path{transform:rotate(45deg)}
+.preguntas summary:hover{color:var(--sandia-ink)}
+.preguntas details p{padding:0 var(--s-10) var(--s-6) 0;color:var(--texto-2);max-width:var(--lectura)}
 
-/* Footer */
-footer{background:var(--ciruela);color:var(--crema);padding:40px 0;text-align:center}
-footer img.sello{width:96px;height:96px;display:block;margin:0 auto 16px}
-footer p{font-size:14px;opacity:.8}
-footer .links{margin-top:8px;display:flex;justify-content:center;gap:16px;font-size:14px}
-footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:500}
+/* Pie */
+footer{background:var(--ciruela);color:var(--crema);padding:var(--s-10) 0 var(--s-6);text-align:center}
+footer img.sello{width:var(--sello);height:var(--sello);display:block;margin:0 auto var(--s-4)}
+footer p{font-size:var(--f-chico);color:var(--texto-2-noche)}
+footer .links{display:flex;justify-content:center;gap:var(--s-4)}
+footer .links a{display:inline-flex;align-items:center;min-height:var(--h-control);color:var(--sandia-ink-noche);text-decoration:none;font-weight:500}
+footer .links a:hover{text-decoration:underline}
 
-/* Botón flotante en celu */
-.flota{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--sandia);display:none;place-items:center;box-shadow:0 8px 24px rgba(46,26,47,.18);z-index:10}
-.flota svg{width:28px;height:28px}
+/* Barra de pedido en celular: aparece cuando no hay otro botón de pedido a la vista */
+.barra{position:fixed;left:0;right:0;bottom:0;padding:var(--s-4);background:var(--crema);border-top:1px solid var(--linea);z-index:10;transform:translateY(100%);visibility:hidden;transition:transform 160ms var(--curva),visibility 160ms}
+.barra.visible{transform:none;visibility:visible}
+.barra .btn{display:flex}
 
-@media (max-width:820px){
-  .wrap{padding:0 20px}
-  .hero{padding:56px 0 64px;text-align:center}
-  .hero .wrap{grid-template-columns:1fr;gap:32px}
-  .hero-logo{width:min(220px,60vw);margin:0 auto}
-  .grid{grid-template-columns:1fr;grid-template-areas:"sab" "pre" "ped" "eve";row-gap:56px}
-  .sabores{gap:8px}
-  .sabor{padding:12px 4px 10px;border-radius:12px}
-  .sabor img{width:40px;height:40px}
-  .sabor span{font-size:13px}
-  section{padding:64px 0}
-  .flota{display:grid}
+@media (max-width:839px){
+  html{scroll-padding-bottom:var(--barra)}
 }
-@media (max-width:360px){.sabores{grid-template-columns:repeat(3,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.fila .nom,.preguntas summary::after{transition:none}.btn:active{transform:none}}
+@media (min-width:600px){
+  .wrap{padding:0 var(--s-8)}
+  .sabor img{width:var(--fruta-xl);height:var(--fruta-xl)}
+  .carta{padding:0 var(--s-6)}
+}
+@media (min-width:840px){
+  section{padding:var(--s-24) 0}
+  h2{font-size:var(--f-titulo-xl)}
+  .hero{padding:var(--s-24) 0;text-align:left}
+  .hero .wrap,.grid,.duo{grid-template-columns:1fr 1fr;column-gap:var(--s-16)}
+  .hero-logo{width:var(--logo-xl);margin:0}
+  .hero h1{font-size:var(--f-portada)}
+  .grid{grid-template-areas:"sab pre" "ped pre" "ped eve"}
+  .a-sab{grid-area:sab}.a-pre{grid-area:pre}.a-ped{grid-area:ped}.a-eve{grid-area:eve}
+  .barra{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.btn:active{transform:none}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-STHE705NBJ"></script>
@@ -184,7 +208,7 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
 
 <header class="hero">
   <div class="wrap">
-    <img class="hero-logo" src="assets/logo-vertical.svg" alt="golopaletas" width="240" height="240">
+    <img class="hero-logo" src="assets/logo-vertical.svg" alt="golopaletas" width="264" height="264">
     <div>
     <h1 class="marca">Paletas heladas</h1>
     <p class="bajada">Con delivery en Villalonga</p>
@@ -205,7 +229,7 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
         <h2 class="marca">Sabores</h2>
         <ul class="sabores">
           <li class="sabor"><img src="assets/frutas/fruta-sandia.svg" alt=""><span>Sandía</span><i style="background:var(--sandia)"></i></li>
-          <li class="sabor"><img src="assets/frutas/fruta-frutilla.svg" alt=""><span>Frutilla</span><i style="background:#D93A4E"></i></li>
+          <li class="sabor"><img src="assets/frutas/fruta-frutilla.svg" alt=""><span>Frutilla</span><i style="background:var(--sandia)"></i></li>
           <li class="sabor"><img src="assets/frutas/fruta-kiwi.svg" alt=""><span>Kiwi</span><i style="background:var(--kiwi)"></i></li>
           <li class="sabor"><img src="assets/frutas/fruta-naranja.svg" alt=""><span>Naranja</span><i style="background:var(--naranja)"></i></li>
           <li class="sabor"><img src="assets/frutas/fruta-limon.svg" alt=""><span>Limón</span><i style="background:var(--limon)"></i></li>
@@ -217,16 +241,16 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
         <h2 class="marca">Por unidad o en pack</h2>
         <div class="carta">
           <a data-boton="unidad" class="fila wa" href="#" data-msg="¡Hola! Quiero pedir paletas por unidad.">
-            <span class="nom">Unidad</span><span class="pre">$&nbsp;4.500</span>
+            <span class="nom">Unidad</span><span class="pre">$&nbsp;4.500</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </a>
           <a data-boton="pack_x4" class="fila wa" href="#" data-msg="¡Hola! Quiero un pack x4.">
-            <span class="nom">Pack x4<span class="det">Surtido: descubrí los sabores</span></span><span class="pre">$&nbsp;15.000</span>
+            <span class="nom">Pack x4</span><span class="pre">$&nbsp;15.000</span><span class="det">Surtido: descubrí los sabores</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </a>
           <a data-boton="pack_x8" class="fila wa" href="#" data-msg="¡Hola! Quiero un pack x8.">
-            <span class="nom">Pack x8<span class="det">Llevás 8, pagás 6</span></span><span class="pre">$&nbsp;27.000</span>
+            <span class="nom">Pack x8</span><span class="pre">$&nbsp;27.000</span><span class="det">Llevás 8, pagás 6</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </a>
           <a data-boton="eventos_x40" class="fila wa" href="#" data-msg="¡Hola! Quiero consultar por el pack de eventos x40.">
-            <span class="nom">Eventos x40<span class="det">Para cumpleaños y reuniones</span></span><span class="pre">$&nbsp;128.000<small>$&nbsp;3.200 c/u</small></span>
+            <span class="nom">Eventos x40</span><span class="pre">$&nbsp;128.000</span><span class="det">Para cumpleaños y reuniones</span><span class="det">$&nbsp;3.200 c/u</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </a>
           <div class="fila">
             <span class="nom">Delivery</span><span class="pre">$&nbsp;1.000</span>
@@ -251,34 +275,36 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
         <div class="eventos">
           <h3 class="marca">¿Tenés un cumple o un evento?</h3>
           <p>40 paletas con los sabores que elijas. Avisanos con tiempo.</p><!-- deslop-ok: copy de venta -->
-          <a data-boton="eventos_recuadro" class="wa" href="#" data-msg="¡Hola! Quiero consultar por paletas para un evento.">Consultar por eventos →</a>
+          <a data-boton="eventos_recuadro" class="wa" href="#" data-msg="¡Hola! Quiero consultar por paletas para un evento.">Consultar por eventos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
   </section>
   <section id="preguntas">
-    <div class="wrap">
-      <p class="kicker">Dudas</p>
-      <h2 class="marca">Preguntas frecuentes</h2>
+    <div class="wrap duo">
+      <div>
+        <p class="kicker">Dudas</p>
+        <h2 class="marca">Preguntas frecuentes</h2>
+      </div>
       <div class="preguntas">
         <details>
-          <summary>¿Puedo elegir los sabores del pack?</summary>
+          <summary>¿Puedo elegir los sabores del pack?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
           <p>Sí. Armalo con los sabores que quieras, o pedilo surtido.</p><!-- deslop-ok: respuesta de FAQ, oculta hasta abrir -->
         </details>
         <details>
-          <summary>¿Hacen delivery?</summary>
+          <summary>¿Hacen delivery?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
           <p>Sí, en Villalonga. Sale $&nbsp;1.000 por pedido, sin importar cuántas pidas.</p><!-- deslop-ok: respuesta de FAQ, oculta hasta abrir -->
         </details>
         <details>
-          <summary>¿Cómo pido para un cumple o un evento?</summary>
+          <summary>¿Cómo pido para un cumple o un evento?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
           <p>Escribinos con la fecha, el horario y la dirección. El pack de 40 sale $&nbsp;3.200 cada una y lo armamos con los sabores que elijas.</p><!-- deslop-ok: respuesta de FAQ, oculta hasta abrir -->
         </details>
         <details>
-          <summary>¿Cómo las conservo?</summary>
+          <summary>¿Cómo las conservo?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
           <p>En el freezer apenas llegan. Si alguna se derrite, mejor no volver a congelarla.</p><!-- deslop-ok: respuesta de FAQ, oculta hasta abrir -->
         </details>
         <details>
-          <summary>Me llegó algo mal, ¿qué hago?</summary>
+          <summary>Me llegó algo mal, ¿qué hago?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
           <p>Escribinos por mensaje y lo resolvemos.</p><!-- deslop-ok: respuesta de FAQ, oculta hasta abrir -->
         </details>
       </div>
@@ -297,9 +323,12 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
   </div>
 </footer>
 
-<a data-boton="flotante" class="flota wa" href="#" data-msg="¡Hola! Quiero pedir paletas de golopaletas." aria-label="Pedí por WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2E1A2F" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
-</a>
+<div class="barra">
+  <a data-boton="flotante" class="btn wa" href="#" data-msg="¡Hola! Quiero pedir paletas de golopaletas.">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+    Pedí por WhatsApp
+  </a>
+</div>
 
 <script>
   // Número de WhatsApp (dejalo vacío para usar Instagram): código de país 54 + 9 + característica sin 0 + número sin 15.
@@ -320,9 +349,7 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
     document.querySelectorAll("[aria-label]").forEach(function (el) {
       el.setAttribute("aria-label", el.getAttribute("aria-label").replace(/WhatsApp/g, "Instagram"));
     });
-    document.querySelectorAll("a.wa svg").forEach(function (s) { s.innerHTML = IG_ICONO; });
-    var flotaSvg = document.querySelector(".flota svg path");
-    if (flotaSvg) flotaSvg.setAttribute("fill", "#2E1A2F");
+    document.querySelectorAll(".btn svg").forEach(function (s) { s.innerHTML = IG_ICONO; });
     var pieWa = document.querySelector("footer a.wa");
     if (pieWa) pieWa.remove();
   }
@@ -340,6 +367,15 @@ footer .links a{color:var(--sandia-txt-oscuro);text-decoration:none;font-weight:
       if (window.gtag) gtag("event", "click_pedido", { boton: a.getAttribute("data-boton"), canal: WHATSAPP ? "whatsapp" : "instagram" });
     });
   });
+  // La barra de pedido del celular se muestra solo si no hay otro botón de pedido (o el pie) en pantalla.
+  if ("IntersectionObserver" in window) {
+    var barra = document.querySelector(".barra"), aLaVista = new Set();
+    var ojo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { aLaVista[e.isIntersecting ? "add" : "delete"](e.target); });
+      barra.classList.toggle("visible", aLaVista.size === 0);
+    });
+    document.querySelectorAll("main .btn, .hero .btn, .eventos, footer").forEach(function (el) { ojo.observe(el); });
+  }
   document.querySelectorAll(".preguntas details").forEach(function (d) {
     d.addEventListener("toggle", function () {
       if (d.open && window.gtag) gtag("event", "faq_abrir", { pregunta: d.querySelector("summary").textContent.trim() });

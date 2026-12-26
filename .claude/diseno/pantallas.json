@@ -1,0 +1,13 @@
+{
+  "html": "../../index.html",
+  "espera": 1300,
+  "vistas": { "escritorio": [1440, 900], "tablet": [1024, 768], "tablet-vertical": [768, 1024], "celular": [390, 844], "celular-chico": [320, 640] },
+  "tokens": { "letra": [13, 16, 20, 24, 32, 40, 56], "radio": [0, 2, 4] },
+  "pantallas": [
+    { "id": "inicio" },
+    { "id": "pagina-entera", "completa": true },
+    { "id": "preguntas-abiertas", "completa": true, "js": "document.querySelectorAll('details').forEach(d=>d.open=true);" },
+    { "id": "precios", "js": "document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,document.querySelector('.a-pre').offsetTop-40);" },
+    { "id": "preguntas-en-pantalla", "js": "document.documentElement.style.scrollBehavior='auto';document.querySelectorAll('details').forEach(d=>d.open=true);window.scrollTo(0,document.querySelector('#preguntas').offsetTop+20);" }
+  ]
+}
